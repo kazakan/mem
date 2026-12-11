@@ -7,7 +7,8 @@ releases and winget once.
 
 1. **License**: MIT (`LICENSE`, `license = "MIT"` in `Cargo.toml`). The release archives include `LICENSE`.
 2. **Repository**: https://github.com/kazakan/mem. CI (`.github/workflows/ci.yml`) runs fmt, clippy and the
-   tests on Windows, Linux and macOS, plus an embed build on Linux.
+   tests on Windows, Linux and macOS, an embed build on Linux and Windows, and a `cargo package` +
+   `cargo install` check.
 3. **winget identifier**: `kazakan.mem`. On 2026-11-20 neither it nor a package with the command `mem` was in
    the winget source (`winget search --id kazakan.mem`, `winget search --command mem`).
 

@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Install with cargo: `cargo install --git https://github.com/kazakan/mem --locked` (README). The crate's
-  package contents are limited to the code and docs (`include` in Cargo.toml), ready for crates.io later.
+  package contents are limited to the code and docs (`include` in Cargo.toml), ready for crates.io later. CI checks
+  `cargo package` and `cargo install` on every push to main and every pull request.
 - The Windows x64 embedding build (`mem-embed-*-x86_64-pc-windows-msvc.zip`) links again; it was missing from
   0.0.1. Releases now fail instead of shipping without an archive (D-26).
 

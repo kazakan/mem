@@ -33,6 +33,21 @@ jobs:
       # unit + CLI integration + golden (output snapshot in tests/fixtures/golden.json)
       - run: cargo test --release --locked
 
+  # What `cargo install` users get: `cargo package` builds the crate from only the files Cargo.toml's `include`
+  # ships (a file missing from the package fails here), and the install puts a working `mem` on a PATH-like root.
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo package --locked
+      - run: cargo install --path . --locked --root "$RUNNER_TEMP/mem-install"
+      - name: installed binary runs
+        run: |
+          "$RUNNER_TEMP/mem-install/bin/mem" --version
+          cd "$RUNNER_TEMP" && "$RUNNER_TEMP/mem-install/bin/mem" where
+
   # The embedding build compiles llama.cpp (several minutes). Embedding tests skip without MEM_TEST_MODEL;
   # this job checks that the feature builds and links, and that the keyword path still passes with it on.
   # Windows is here because its static C runtime only fails at link time (release v0.0.1 lost its archive).
