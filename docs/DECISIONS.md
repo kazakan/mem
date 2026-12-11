@@ -212,7 +212,7 @@ macOS x64/arm64, with README, SKILL.md and CHANGELOG. winget gets the Windows ke
 portable `mem.exe` and the command alias `mem`; the first submission is a manual PR (the templates in
 `packaging/winget/` with the release's hashes filled in by hand, RELEASING.md), later ones by the release workflow.
 Embed builds are attached as `mem-embed-*` archives, not in winget — optional to download, but required to build
-(D-26); the model is never redistributed. crates.io publishing is off.
+(D-26); the model is never redistributed. crates.io publishing is off. *(Changed by D-27.)*
 
 **Open.** License not chosen yet (needed before the first public release); winget identifier and GitHub owner
 are placeholders. *(Resolved by D-25.)*
@@ -346,3 +346,16 @@ Windows as well as Linux.
 **Consequences.** A broken embed build now blocks the keyword release too; the fix is to repair it, not to skip
 it. v0.0.1 keeps its published archives (the winget submission pins their hashes); the Windows embed archive
 comes with the next release.
+
+## D-27 crates.io package `agent-mem`; the command stays `mem` — accepted, *owner decision*
+
+**Context.** Users with Rust should be able to `cargo install` mem. `cargo install --git` works from the repository
+as is, but crates.io needs a package name, and `mem` is taken there by an unrelated crate (checked 2026-12-11).
+
+**Decision.** The package is `agent-mem` (free on 2026-12-11) and publishable. `[[bin]] name = "mem"` and
+`#[command(name = "mem")]` keep the command, `--help`, `--version` and every output unchanged; release archive
+names and the winget package stay `mem` / `kazakan.mem`. `include` in `Cargo.toml` ships only the code, the build
+script and the user docs. CI's `package` job runs `cargo package` and `cargo install --path .` on every PR.
+Only tagged, released versions are published. The first one by hand with the owner's token; after that the
+release workflow's `crates-io` job publishes once every build and the GitHub release succeeded, through crates.io
+Trusted Publishing (no stored token), and is skipped until the repository variable `CRATES_IO_PUBLISH` is `true`.

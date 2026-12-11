@@ -23,6 +23,26 @@ winget install kazakan.mem
 mem where
 ```
 
+### cargo (any OS with Rust 1.80 or newer)
+
+From crates.io, once published (the package is `agent-mem`; the command it installs is `mem`):
+
+```sh
+cargo install agent-mem --locked
+```
+
+Or straight from GitHub:
+
+```sh
+cargo install --git https://github.com/kazakan/mem --locked                    # keyword-search build
+cargo install --git https://github.com/kazakan/mem --locked --features embed   # embedding build (needs CMake and a C++ compiler)
+mem where
+```
+
+This builds the latest `main` and puts `mem` in `~/.cargo/bin` (on PATH after a standard Rust install). Add
+`--tag vX.Y.Z` for a released version, and `--force` to update an existing install. For the embedding build, put
+`RUSTFLAGS="-C target-cpu=native"` in front of the command (see "Build from source" below).
+
 ### Release archives
 
 Unpack `mem-<version>-<target>.zip|tar.gz` from a GitHub release and put `mem` (`mem.exe`) on your PATH, or copy
@@ -52,7 +72,7 @@ Each call picks the store (an SQLite file) in this order. `mem where` shows the 
 
 1. the `MEM_DB` environment variable
 2. if the binary is inside `<project>/.bin/` (or a `.mem/` exists above the binary's folder) → `<project>/.mem/mem.db`
-3. if installed on PATH (winget etc.) → the first `.mem/mem.db` found walking up from the current folder
+3. if installed on PATH (winget, `cargo install` etc.) → the first `.mem/mem.db` found walking up from the current folder
 4. if there is none yet → a new `.mem/mem.db` in the nearest parent folder that has `.git` (else the current folder)
 
 The same folder holds `calls.log` (a call log, one JSON line per call) and the optional embedding model

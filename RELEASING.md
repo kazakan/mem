@@ -7,7 +7,8 @@ releases and winget once.
 
 1. **License**: MIT (`LICENSE`, `license = "MIT"` in `Cargo.toml`). The release archives include `LICENSE`.
 2. **Repository**: https://github.com/kazakan/mem. CI (`.github/workflows/ci.yml`) runs fmt, clippy and the
-   tests on Windows, Linux and macOS, plus an embed build on Linux.
+   tests on Windows, Linux and macOS, an embed build on Linux and Windows, and a `cargo package` +
+   `cargo install` check.
 3. **winget identifier**: `kazakan.mem`. On 2026-11-20 neither it nor a package with the command `mem` was in
    the winget source (`winget search --id kazakan.mem`, `winget search --command mem`).
 
@@ -108,6 +109,36 @@ winget install kazakan.mem
 mem where      # shows which store a call in this folder would use
 ```
 
+## crates.io
+
+The package is `agent-mem` on crates.io (`mem` was taken there by an unrelated crate, D-27); the binary it installs
+is `mem`. Publish from the tagged commit after the release workflow succeeded, with the owner's token
+(`cargo login` once on that machine):
+
+```sh
+git checkout vX.Y.Z
+cargo publish --dry-run
+cargo publish
+```
+
+A published version can never be replaced or deleted (only yanked), so publish only versions that are tagged and
+released, and keep the crates.io version equal to the tag.
+
+**Automatic from the second version on.** The `crates-io` job in `release.yml` runs `cargo publish` after every
+build and the GitHub release succeeded, with a short-lived token from crates.io's Trusted Publishing (no stored
+secret). crates.io allows that only for a crate that already exists, so once, after the first manual publish:
+
+1. On crates.io, open the `agent-mem` crate's settings and add a trusted publisher: GitHub, owner `kazakan`,
+   repository `mem`, workflow `release.yml` (no environment).
+2. In the GitHub repository, add the Actions variable `CRATES_IO_PUBLISH` with the value `true`
+   (Settings → Secrets and variables → Actions → Variables).
+
+Without the variable the job is skipped, so a release never fails on it. Set the variable only after the version
+you published by hand: the job would fail on a version that is already on crates.io.
+
+Users then install with `cargo install agent-mem --locked` (or `cargo install --git https://github.com/kazakan/mem
+--locked`, which needs nothing published).
+
 ## The embed build
 
 The winget package is the keyword-only build (about 5 MB, starts in milliseconds). Embeddings need the
@@ -119,7 +150,6 @@ C runtime settings come from `.cargo/config.toml`). See docs/ARCHITECTURE.md, "E
 
 ## Not set up
 
-- crates.io (`publish = false` in Cargo.toml; check the crate name before turning it on).
 - Homebrew / Scoop / apt. The macOS and Linux archives are on the release page; a Scoop manifest would be a
   small JSON file pointing at the same Windows zip if wanted later.
 - Code signing. Unsigned exes can trigger SmartScreen on first run; winget itself does not require signing.

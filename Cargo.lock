@@ -3,6 +3,23 @@
 version = 4
 
 [[package]]
+name = "agent-mem"
+version = "0.0.1"
+dependencies = [
+ "cc",
+ "chrono",
+ "clap",
+ "indexmap",
+ "llama-cpp-2",
+ "llama-cpp-sys-2",
+ "regex",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sqlite-vec",
+]
+
+[[package]]
 name = "aho-corasick"
 version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -483,23 +500,6 @@ name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
-
-[[package]]
-name = "mem"
-version = "0.0.1"
-dependencies = [
- "cc",
- "chrono",
- "clap",
- "indexmap",
- "llama-cpp-2",
- "llama-cpp-sys-2",
- "regex",
- "rusqlite",
- "serde",
- "serde_json",
- "sqlite-vec",
-]
 
 [[package]]
 name = "memchr"
