@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.2 — 2026-12-11
 
 - Install with cargo: `cargo install --git https://github.com/kazakan/mem --locked`, and from crates.io as
   `cargo install agent-mem --locked` once published (D-27). The package is named `agent-mem`; the command stays

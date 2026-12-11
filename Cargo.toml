@@ -1,6 +1,6 @@
 [package]
 name = "agent-mem"   # crates.io package name; `mem` was taken there (D-27). The command is still `mem`.
-version = "0.0.1"
+version = "0.0.2"
 edition = "2021"
 rust-version = "1.80"
 description = "Shared project memory for AI agents: decisions, conventions, gotchas and facts in one local SQLite file, searched by a light CLI"

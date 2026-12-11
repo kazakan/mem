@@ -11,7 +11,7 @@ stored in one local SQLite file and searched with a small CLI.
 - Agent instructions: [SKILL.md](SKILL.md). Design and decision records: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
   [docs/DECISIONS.md](docs/DECISIONS.md).
 
-Version 0.0.1. A Rust port of the Python `mem` v5.3. Its keyword-search output was verified byte-identical to
+Version 0.0.2. A Rust port of the Python `mem` v5.3. Its keyword-search output was verified byte-identical to
 v5.3, after which the Python version was retired (D-22).
 
 ## Install
@@ -304,7 +304,7 @@ db: /home/me/repo/.mem/mem.db (exists)
   chosen by: nearest .mem/ from the current folder
 model: /home/me/repo/.mem/model.gguf (not found)
 embeddings: off (this build has no embed feature)
-version: 0.0.1 (keyword-only build)
+version: 0.0.2 (keyword-only build)
 ```
 
 ## Embeddings (optional)

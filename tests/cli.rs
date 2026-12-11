@@ -4,11 +4,11 @@ mod common;
 use common::*;
 
 #[test]
-fn version_is_0_0_1() {
+fn version_is_0_0_2() {
     let s = Store::new();
     let o = s.run(&["--version"]);
     assert_eq!(o.code, 0);
-    assert_eq!(o.out.trim(), "mem 0.0.1");
+    assert_eq!(o.out.trim(), "mem 0.0.2");
 }
 
 #[test]
@@ -413,7 +413,7 @@ fn where_reports_mem_db_and_build() {
     assert_eq!(o.code, 0);
     assert!(o.out.starts_with(&format!("db: {} (", s.db().display())), "{}", o.out);
     assert!(o.out.contains("chosen by: MEM_DB"));
-    assert!(o.out.contains("version: 0.0.1"));
+    assert!(o.out.contains("version: 0.0.2"));
 }
 
 #[test]
