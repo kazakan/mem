@@ -119,7 +119,11 @@ C runtime settings come from `.cargo/config.toml`). See docs/ARCHITECTURE.md, "E
 
 ## Not set up
 
-- crates.io (`publish = false` in Cargo.toml; check the crate name before turning it on).
+- crates.io (`publish = false` in Cargo.toml). `cargo install --git` works without it. The name `mem` is already
+  taken on crates.io by an unrelated crate (checked 2026-12-11), so publishing needs another package name; the
+  binary can stay `mem` (`[[bin]] name`), and `#[command(name = "mem")]` in `src/cli.rs` keeps `--help` and
+  `--version` unchanged. Then set `publish = true`, run `cargo publish --dry-run`, and `cargo publish` with the
+  owner's crates.io token.
 - Homebrew / Scoop / apt. The macOS and Linux archives are on the release page; a Scoop manifest would be a
   small JSON file pointing at the same Windows zip if wanted later.
 - Code signing. Unsigned exes can trigger SmartScreen on first run; winget itself does not require signing.
