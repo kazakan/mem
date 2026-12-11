@@ -109,6 +109,25 @@ winget install kazakan.mem
 mem where      # shows which store a call in this folder would use
 ```
 
+## crates.io
+
+The package is `agent-mem` on crates.io (`mem` was taken there by an unrelated crate, D-27); the binary it installs
+is `mem`. Publish from the tagged commit after the release workflow succeeded, with the owner's token
+(`cargo login` once on that machine):
+
+```sh
+git checkout vX.Y.Z
+cargo publish --dry-run
+cargo publish
+```
+
+A published version can never be replaced or deleted (only yanked), so publish only versions that are tagged and
+released, and keep the crates.io version equal to the tag. The first publish has to be manual; after it,
+crates.io's Trusted Publishing can let the release workflow publish without a stored token.
+
+Users then install with `cargo install agent-mem --locked` (or `cargo install --git https://github.com/kazakan/mem
+--locked`, which needs nothing published).
+
 ## The embed build
 
 The winget package is the keyword-only build (about 5 MB, starts in milliseconds). Embeddings need the
@@ -120,11 +139,7 @@ C runtime settings come from `.cargo/config.toml`). See docs/ARCHITECTURE.md, "E
 
 ## Not set up
 
-- crates.io (`publish = false` in Cargo.toml). `cargo install --git` works without it. The name `mem` is already
-  taken on crates.io by an unrelated crate (checked 2026-12-11), so publishing needs another package name; the
-  binary can stay `mem` (`[[bin]] name`), and `#[command(name = "mem")]` in `src/cli.rs` keeps `--help` and
-  `--version` unchanged. Then set `publish = true`, run `cargo publish --dry-run`, and `cargo publish` with the
-  owner's crates.io token.
+- Automatic crates.io publishing from the release workflow (Trusted Publishing, after the first manual publish).
 - Homebrew / Scoop / apt. The macOS and Linux archives are on the release page; a Scoop manifest would be a
   small JSON file pointing at the same Windows zip if wanted later.
 - Code signing. Unsigned exes can trigger SmartScreen on first run; winget itself does not require signing.

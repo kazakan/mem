@@ -1,5 +1,5 @@
 [package]
-name = "mem"
+name = "agent-mem"   # crates.io package name; `mem` was taken there (D-27). The command is still `mem`.
 version = "0.0.1"
 edition = "2021"
 rust-version = "1.80"
@@ -9,7 +9,6 @@ keywords = ["memory", "agents", "sqlite", "fts5", "cli"]
 categories = ["command-line-utilities"]
 license = "MIT"
 repository = "https://github.com/kazakan/mem"
-publish = false
 # What `cargo package` / `cargo install` from a registry ship: the code, the build script and the docs users read.
 # Tests and their fixtures, CI and packaging files stay in the git repository.
 include = ["/src/", "/shim/", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/SKILL.md", "/CHANGELOG.md"]

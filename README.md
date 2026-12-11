@@ -25,6 +25,14 @@ mem where
 
 ### cargo (any OS with Rust 1.80 or newer)
 
+From crates.io, once published (the package is `agent-mem`; the command it installs is `mem`):
+
+```sh
+cargo install agent-mem --locked
+```
+
+Or straight from GitHub:
+
 ```sh
 cargo install --git https://github.com/kazakan/mem --locked                    # keyword-search build
 cargo install --git https://github.com/kazakan/mem --locked --features embed   # embedding build (needs CMake and a C++ compiler)
