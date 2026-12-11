@@ -225,4 +225,4 @@ Keyword builds start in a few milliseconds; most of a search is SQLite work. Wit
 `Cargo.toml` release profile: LTO, one codegen unit, stripped. `.cargo/config.toml` links the MSVC C runtime
 statically. `.github/workflows/ci.yml` (fmt, clippy -D warnings, tests on 3 OSes, embed build on Linux and Windows, `cargo package` + `cargo install` check) and
 `release.yml` (tag `vX.Y.Z` → archives for Windows x64/arm64, Linux musl, macOS x64/arm64, optional embed
-archives, SHA256SUMS, GitHub release, winget PR). Manifest templates in `packaging/winget/`. Steps in RELEASING.md.
+archives, SHA256SUMS, GitHub release, winget PR, crates.io publish). Manifest templates in `packaging/winget/`. Steps in RELEASING.md.

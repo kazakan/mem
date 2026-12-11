@@ -122,8 +122,19 @@ cargo publish
 ```
 
 A published version can never be replaced or deleted (only yanked), so publish only versions that are tagged and
-released, and keep the crates.io version equal to the tag. The first publish has to be manual; after it,
-crates.io's Trusted Publishing can let the release workflow publish without a stored token.
+released, and keep the crates.io version equal to the tag.
+
+**Automatic from the second version on.** The `crates-io` job in `release.yml` runs `cargo publish` after every
+build and the GitHub release succeeded, with a short-lived token from crates.io's Trusted Publishing (no stored
+secret). crates.io allows that only for a crate that already exists, so once, after the first manual publish:
+
+1. On crates.io, open the `agent-mem` crate's settings and add a trusted publisher: GitHub, owner `kazakan`,
+   repository `mem`, workflow `release.yml` (no environment).
+2. In the GitHub repository, add the Actions variable `CRATES_IO_PUBLISH` with the value `true`
+   (Settings → Secrets and variables → Actions → Variables).
+
+Without the variable the job is skipped, so a release never fails on it. Set the variable only after the version
+you published by hand: the job would fail on a version that is already on crates.io.
 
 Users then install with `cargo install agent-mem --locked` (or `cargo install --git https://github.com/kazakan/mem
 --locked`, which needs nothing published).
@@ -139,7 +150,6 @@ C runtime settings come from `.cargo/config.toml`). See docs/ARCHITECTURE.md, "E
 
 ## Not set up
 
-- Automatic crates.io publishing from the release workflow (Trusted Publishing, after the first manual publish).
 - Homebrew / Scoop / apt. The macOS and Linux archives are on the release page; a Scoop manifest would be a
   small JSON file pointing at the same Windows zip if wanted later.
 - Code signing. Unsigned exes can trigger SmartScreen on first run; winget itself does not require signing.

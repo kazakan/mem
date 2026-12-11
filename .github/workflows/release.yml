@@ -1,6 +1,7 @@
 # Push a release tag vX.Y.Z (matching Cargo.toml) to build every target, attach the archives and SHA256SUMS
 # to a GitHub release, and (once the package exists in winget-pkgs and WINGET_TOKEN is set) open the winget
-# update PR. Nothing else starts this workflow: no branch pushes, no other tags, no manual runs.
+# update PR, and (once the repository variable CRATES_IO_PUBLISH is "true") publish the crate to crates.io.
+# Nothing else starts this workflow: no branch pushes, no other tags, no manual runs.
 # See RELEASING.md.
 name: release
 
@@ -150,6 +151,27 @@ jobs:
           # 0.x releases are marked pre-release; winget still accepts them
           prerelease: ${{ startsWith(env.TAG, 'v0.') }}
           generate_release_notes: true
+
+  # Publishes the crate (package agent-mem) to crates.io, only after every archive and the GitHub release succeeded:
+  # a crates.io version can never be replaced or deleted. Trusted Publishing (OIDC) mints a short-lived token for
+  # this job, so no token is stored. It needs the first version published by hand and kazakan/mem + release.yml
+  # registered as a trusted publisher on crates.io; then set the repository variable CRATES_IO_PUBLISH=true.
+  # Until then the job is skipped. See RELEASING.md.
+  crates-io:
+    needs: release
+    if: vars.CRATES_IO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
 
   # Updates the winget manifest (PR to microsoft/winget-pkgs). Works only after the first version was
   # submitted by hand (RELEASING.md) and the WINGET_TOKEN secret (classic PAT, public_repo) is set.

@@ -356,4 +356,6 @@ as is, but crates.io needs a package name, and `mem` is taken there by an unrela
 `#[command(name = "mem")]` keep the command, `--help`, `--version` and every output unchanged; release archive
 names and the winget package stay `mem` / `kazakan.mem`. `include` in `Cargo.toml` ships only the code, the build
 script and the user docs. CI's `package` job runs `cargo package` and `cargo install --path .` on every PR.
-Publishing is manual with the owner's token (RELEASING.md), only for tagged, released versions.
+Only tagged, released versions are published. The first one by hand with the owner's token; after that the
+release workflow's `crates-io` job publishes once every build and the GitHub release succeeded, through crates.io
+Trusted Publishing (no stored token), and is skipped until the repository variable `CRATES_IO_PUBLISH` is `true`.
